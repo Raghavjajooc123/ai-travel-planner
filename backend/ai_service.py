@@ -13,11 +13,7 @@ def load_prompt_template():
 PROMPT_TEMPLATE = load_prompt_template()
 
 def generate_itinerary(city: str, days: int, food: str) -> str:
-    prompt = PROMPT_TEMPLATE.format(
-        city=city,
-        days=days,
-        food=food
-    )
+    prompt = PROMPT_TEMPLATE.format(city=city,days=days,food=food)
 
     response = client.models.generate_content(
         model="gemini-2.5-flash-lite",

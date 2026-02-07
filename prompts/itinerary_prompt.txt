@@ -1,8 +1,31 @@
-Create a {days}-day travel itinerary for {city}.
+Create a detailed {days}-day travel plan for {city}.
+
 Food preference: {food}.
 
-The plan should include:
-- Day-wise schedule
-- Morning, afternoon, evening breakdown
-- Travel time estimates
-- Local food suggestions
+Your response should be structured exactly in this format:
+
+===== TRAVEL PLAN =====
+For each day:
+- Morning:
+- Afternoon:
+- Evening:
+- Estimated travel time:
+
+===== LOCAL FOOD =====
+- 5 must-try dishes in {city} (match food preference)
+- 3 recommended local places to eat
+
+===== PACKING LIST =====
+Provide a packing list tailored for a {days}-day trip to {city}:
+- Clothes
+- Toiletries
+- Electronics
+- Travel documents
+- Health & safety items
+- Optional items
+
+===== BUDGET ESTIMATE =====
+Provide a rough daily budget range in INR for:
+- Food
+- Local travel
+- Sightseeing
