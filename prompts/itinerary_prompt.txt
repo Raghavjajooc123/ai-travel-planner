@@ -1,0 +1,8 @@
+Create a {days}-day travel itinerary for {city}.
+Food preference: {food}.
+
+The plan should include:
+- Day-wise schedule
+- Morning, afternoon, evening breakdown
+- Travel time estimates
+- Local food suggestions
