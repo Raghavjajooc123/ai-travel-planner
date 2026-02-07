@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trip Planner AI</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    input, select, button { margin: 8px 0; padding: 6px; }
+    #result { white-space: pre-wrap; margin-top: 20px; }
+    .history { margin-top: 30px; }
+    li { cursor: pointer; margin: 6px 0; }
+    li:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>AI Trip Planner</h1>
+
+  <h3>Create a new plan</h3>
+  City: <input id="city" placeholder="e.g., Araku" /><br/>
+  Days: <input id="days" type="number" value="3" /><br/>
+  Food:
+  <select id="food">
+    <option value="veg">Veg</option>
+    <option value="non-veg">Non-veg</option>
+  </select><br/>
+
+  <button onclick="createPlan()">Generate Plan</button>
+
+  <div id="result"></div>
+
+  <div class="history">
+    <h3>Past Plans</h3>
+    <button onclick="loadHistory()">Refresh History</button>
+    <ul id="history"></ul>
+  </div>
+
+<script>
+const API = "http://127.0.0.1:8000";
+
+async function createPlan() {
+  const city = document.getElementById('city').value;
+  const days = document.getElementById('days').value;
+  const food = document.getElementById('food').value;
+
+  const res = await fetch(API + '/plan', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ city, days: Number(days), food })
+  });
+
+  const data = await res.json();
+  document.getElementById('result').innerText = data.plan;
+  loadHistory();
+}
+
+async function loadHistory() {
+  const res = await fetch(API + '/plans');
+  const plans = await res.json();
+
+  const list = document.getElementById('history');
+  list.innerHTML = '';
+
+  plans.forEach(p => {
+    const li = document.createElement('li');
+    li.innerText = `${p.id}: ${p.city} (${p.days} days)`;
+    li.onclick = () => loadPlan(p.id);
+    list.appendChild(li);
+  });
+}
+
+async function loadPlan(id) {
+  const res = await fetch(API + '/plans/' + id);
+  const data = await res.json();
+  document.getElementById('result').innerText = data.plan;
+}
+</script>
+</body>
+</html>
