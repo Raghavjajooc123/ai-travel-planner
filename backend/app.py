@@ -3,7 +3,10 @@ from database import init_db, SessionLocal, TripPlan
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
 from pydantic import BaseModel
+import logging
 
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 class TravelRequest(BaseModel):
     city: str
@@ -32,13 +35,39 @@ def home():
 def plan_trip(req: TravelRequest):
     db = SessionLocal()
 
-    itinerary = generate_itinerary(req.city, req.days, req.food)
+    # ---- STEP A: Check if we already have this plan ----
+    existing = (
+        db.query(TripPlan)
+        .filter(
+            TripPlan.city == req.city,
+            TripPlan.days == req.days,
+            TripPlan.food == req.food,
+        )
+        .first()
+    )
+
+    # If found, return it WITHOUT calling AI
+    if existing:
+        logger.info(
+            f"Cache hit: city={req.city}, days={req.days}, food={req.food}, id={existing.id}"
+        )
+        return {
+            "id": existing.id,
+            "plan": existing.plan,
+            "from_cache": True
+        }
+
+    # ---- STEP B: Otherwise generate new plan ----
+    logger.info(
+        f"No cache found — generating new plan for {req.city}, {req.days} days, food={req.food}"
+    )
+    plan_text = generate_itinerary(req.city, req.days, req.food)
 
     trip = TripPlan(
         city=req.city,
         days=req.days,
         food=req.food,
-        plan=itinerary
+        plan=plan_text
     )
 
     db.add(trip)
@@ -47,7 +76,8 @@ def plan_trip(req: TravelRequest):
 
     return {
         "id": trip.id,
-        "plan": itinerary
+        "plan": plan_text,
+        "from_cache": False
     }
 
 @app.get("/plans")

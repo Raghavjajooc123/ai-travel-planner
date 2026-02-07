@@ -1,5 +1,6 @@
 from sqlalchemy import Column, Integer, String, Text, create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy import UniqueConstraint
 
 DATABASE_URL = "sqlite:///./travel.db"
 
@@ -13,6 +14,10 @@ Base = declarative_base()
 
 class TripPlan(Base):
     __tablename__ = "trip_plans"
+    
+    __table_args__ = (
+        UniqueConstraint("city", "days", "food", name="unique_trip"),
+    )
 
     id = Column(Integer, primary_key=True, index=True)
     city = Column(String)
