@@ -110,3 +110,17 @@ def get_plan(plan_id: int):
         "food": plan.food,
         "plan": plan.plan
     }
+
+@app.delete("/plans/{plan_id}")
+def delete_plan(plan_id: int):
+    db = SessionLocal()
+
+    plan = db.query(TripPlan).filter(TripPlan.id == plan_id).first()
+
+    if not plan:
+        return {"error": "Plan not found"}
+
+    db.delete(plan)
+    db.commit()
+
+    return {"message": "Plan deleted"}

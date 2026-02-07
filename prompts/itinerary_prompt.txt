@@ -1,31 +1,42 @@
-Create a detailed {days}-day travel plan for {city}.
+def generate_itinerary(city: str, days: int, food: str) -> str:
+    prompt = f"""
+    Create a {days}-day travel itinerary for {city}.
 
-Food preference: {food}.
+    Food preference: {food}.
 
-Your response should be structured exactly in this format:
+    IMPORTANT: Return ONLY in this exact Markdown structure — nothing extra.
 
-===== TRAVEL PLAN =====
-For each day:
-- Morning:
-- Afternoon:
-- Evening:
-- Estimated travel time:
+    # 🧭 Travel Plan
 
-===== LOCAL FOOD =====
-- 5 must-try dishes in {city} (match food preference)
-- 3 recommended local places to eat
+    ## Day 1:
+    - Morning:
+    - Afternoon:
+    - Evening:
+    - Travel times:
 
-===== PACKING LIST =====
-Provide a packing list tailored for a {days}-day trip to {city}:
-- Clothes
-- Toiletries
-- Electronics
-- Travel documents
-- Health & safety items
-- Optional items
+    ## Day 2:
+    - Morning:
+    - Afternoon:
+    - Evening:
+    - Travel times:
 
-===== BUDGET ESTIMATE =====
-Provide a rough daily budget range in INR for:
-- Food
-- Local travel
-- Sightseeing
+    (continue for all days)
+
+    # 🍽️ Local Food
+    - 5 must-try dishes with 1-line description each
+    - 3 recommended restaurants
+
+    # 🎒 Packing List
+    - Clothes
+    - Toiletries
+    - Electronics
+    - Documents
+    - Health & Safety
+    - Optional items
+
+    # 💰 Budget Estimate
+    - Food range
+    - Local travel range
+    - Sightseeing range
+    - Total per-day estimate
+    """
